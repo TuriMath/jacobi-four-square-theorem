@@ -1,0 +1,23 @@
+{
+  "slug": "JacobiFourSquare",
+  "issue": "TuriMath/jacobi-four-square-theorem#1",
+  "tier": 3,
+  "source": "Wikipedia, \"Jacobi's four-square theorem\", section Theorem; Jacobi 1829/1834; Grosswald (1985) Ch. 3",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 2},
+  "mathlib_lemmas": [
+    "Quaternion (ℍ[ℚ]) ring structure, Quaternion.normSq (multiplicative), self_mul_star",
+    "QuaternionAlgebra.Basis.liftHom (splitting ℍ[𝔽_p] → M₂(𝔽_p))",
+    "ZMod.sq_add_sq (a² + b² = -1 in 𝔽_p)",
+    "Matrix.exists_mulVec_eq_zero_iff, Matrix.det_fin_two, Matrix.mulVecLin_mul",
+    "Projectivization.card', Projectivization.submodule_injective, submodule_mk''",
+    "Submodule.eq_of_le_of_finrank_eq, finrank_span_singleton, Submodule.finrank_lt",
+    "Finset.card_eq_sum_card_fiberwise, Finset.card_nbij', Set.ncard_union_eq",
+    "Nat.dvd_prime_pow, Nat.minFac_prime, round / abs_sub_round"
+  ],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Hurwitz-quaternion proof (Mathlib has no triple product and no Gamma_0(4) forms). (1) Hurwitz.lean: the Hurwitz count of norm n equals r4(n) for even n and 3*r4(n) for odd n (half-integer elements are omega*L and omega^2*L), so it suffices that R(n) = 24*(sum of odd divisors). (2) HurwitzRing/HurwitzDiv: Hurwitz order as a subring of H[Q], Euclidean division by rounding, gcd via a minimal-norm element, so x with p | N(x), p not dividing x has a norm-p left divisor that is unique up to the 24 units. (3) HurwitzHecke: double counting pairs (pi, y) by their product gives R(p)R(m) + 24D = 24R(pm) + R(p)D. (4) HurwitzModP/HurwitzPrime: reduce mod an odd p into H[F_p] = M2(F_p); norm-p elements up to units correspond to lines in F_p^2 (column space of the rank-1 image), so R(p) = 24(p+1). (5) Proof.lean: R(1) = R(2) = 24 by kernel decide; strong induction with the Hecke identity for the odd-divisor sum. First attempt only reached the Hurwitz-to-Lipschitz reduction; the second did the rest. A first idea of counting isotropic vectors mod p with lattice indices was dropped for the explicit M2(F_p) splitting, which needed no index theory."
+}
