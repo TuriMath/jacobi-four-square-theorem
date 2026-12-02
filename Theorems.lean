@@ -5,3 +5,4 @@ import Theorems.JacobiFourSquare.Equiv
 import Theorems.JacobiFourSquare.Hurwitz
 import Theorems.JacobiFourSquare.HurwitzRing
 import Theorems.JacobiFourSquare.HurwitzDiv
+import Theorems.JacobiFourSquare.HurwitzHecke
