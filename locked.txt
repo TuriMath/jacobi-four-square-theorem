@@ -1,1 +1,4 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
+2ba51d16e2a358f6a7a77005257ff5a5475d74776135fd42311721172d74fab8  Theorems/JacobiFourSquare/A.lean
+b96cca92e4ee76cbc9f9e1d8ce938ce327cbcfb2a0670478cbf4e6d224344859  Theorems/JacobiFourSquare/B.lean
+6ecb1c95edaca52d35616eee496a98dbe07380e236eca90c8c24f7763c93224d  Theorems/JacobiFourSquare/Equiv.lean
