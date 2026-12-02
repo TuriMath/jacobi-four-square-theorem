@@ -145,4 +145,76 @@ lemma normSq_red {x : ℍ[ℚ]} (hp2 : p ≠ 2) (hx : x ∈ hurwitz) {n : ℕ} (
 
 end
 
+
+/-! ## Splitting `ℍ[𝔽_p] ≅ M₂(𝔽_p)` -/
+
+section
+variable {p : ℕ} [hp : Fact p.Prime]
+
+/-- The splitting basis, given `a² + b² = -1`. -/
+def splitBasis (a b : ZMod p) (hab : a ^ 2 + b ^ 2 = -1) :
+    QuaternionAlgebra.Basis (Matrix (Fin 2) (Fin 2) (ZMod p)) (-1 : ZMod p) (0 : ZMod p) (-1 : ZMod p) where
+  i := !![0, 1; -1, 0]
+  i_mul_i := by
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  j := !![a, b; b, -a]
+  j_mul_j := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring_nf <;> linear_combination hab
+  k := !![0, 1; -1, 0] * !![a, b; b, -a]
+  i_mul_j := rfl
+  j_mul_i := by
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+
+variable (a b : ZMod p) (hab : a ^ 2 + b ^ 2 = -1)
+
+noncomputable def psi0 : ℍ[ZMod p] →ₐ[ZMod p] Matrix (Fin 2) (Fin 2) (ZMod p) :=
+  (splitBasis a b hab).liftHom
+
+lemma psi0_apply (q : ℍ[ZMod p]) :
+    psi0 a b hab q = !![q.re + a * q.imJ + b * q.imK, q.imI + b * q.imJ - a * q.imK;
+      -q.imI + b * q.imJ - a * q.imK, q.re - a * q.imJ - b * q.imK] := by
+  simp only [psi0, QuaternionAlgebra.Basis.liftHom_apply, QuaternionAlgebra.Basis.lift,
+    splitBasis]
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Algebra.algebraMap_eq_smul_one] <;> ring
+
+lemma det_psi0 (q : ℍ[ZMod p]) : (psi0 a b hab q).det = normSq q := by
+  rw [psi0_apply, Matrix.det_fin_two_of, normSq_def']
+  linear_combination (-(q.imJ ^ 2 + q.imK ^ 2)) * hab
+
+lemma psi0_injective (hp2 : p ≠ 2) : Function.Injective (psi0 a b hab) := by
+  have h2 := two_ne_zero' (p := p) hp2
+  rw [injective_iff_map_eq_zero]
+  intro q hq
+  rw [psi0_apply] at hq
+  have E00 := congrFun (congrFun hq 0) 0
+  have E01 := congrFun (congrFun hq 0) 1
+  have E10 := congrFun (congrFun hq 1) 0
+  have E11 := congrFun (congrFun hq 1) 1
+  simp at E00 E01 E10 E11
+  have q0 : 2 * q.re = 0 := by linear_combination E00 + E11
+  have q1 : 2 * q.imI = 0 := by linear_combination E01 - E10
+  have q2 : 2 * q.imJ = 0 := by
+    linear_combination (-a) * E00 + a * E11 + (-b) * E01 + (-b) * E10 + (2 * q.imJ) * hab
+  have q3 : 2 * q.imK = 0 := by
+    linear_combination (-b) * E00 + b * E11 + a * E01 + a * E10 + (2 * q.imK) * hab
+  ext <;> simp
+  · exact (mul_eq_zero.mp q0).resolve_left h2
+  · exact (mul_eq_zero.mp q1).resolve_left h2
+  · exact (mul_eq_zero.mp q2).resolve_left h2
+  · exact (mul_eq_zero.mp q3).resolve_left h2
+
+noncomputable instance : Fintype ℍ[ZMod p] :=
+  Fintype.ofEquiv _ (QuaternionAlgebra.equivTuple (-1 : ZMod p) 0 (-1)).symm
+
+lemma psi0_bijective (hp2 : p ≠ 2) : Function.Bijective (psi0 a b hab) := by
+  rw [Fintype.bijective_iff_injective_and_card]
+  refine ⟨psi0_injective a b hab hp2, ?_⟩
+  rw [Fintype.card_congr (QuaternionAlgebra.equivTuple (-1 : ZMod p) 0 (-1))]
+  rw [Fintype.card_eq_nat_card, Fintype.card_eq_nat_card]
+  simp only [Matrix, Nat.card_eq_fintype_card]
+  simp [ZMod.card]
+
+end
 end TuriMath.JacobiFourSquare
