@@ -8,3 +8,4 @@ import Theorems.JacobiFourSquare.HurwitzDiv
 import Theorems.JacobiFourSquare.HurwitzHecke
 import Theorems.JacobiFourSquare.HurwitzModP
 import Theorems.JacobiFourSquare.HurwitzPrime
+import Theorems.JacobiFourSquare.Proof
