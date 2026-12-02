@@ -215,6 +215,7 @@ lemma psi0_bijective (hp2 : p ≠ 2) : Function.Bijective (psi0 a b hab) := by
   rw [Fintype.card_eq_nat_card, Fintype.card_eq_nat_card]
   simp only [Matrix, Nat.card_eq_fintype_card]
   simp [ZMod.card]
+  ring
 
 end
 end TuriMath.JacobiFourSquare
